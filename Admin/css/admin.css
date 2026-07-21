@@ -1,0 +1,139 @@
+body {
+
+font-family:Arial, sans-serif;
+
+background:#f4f6f8;
+
+margin:0;
+
+}
+
+
+.admin-header {
+
+background:#1f4e79;
+
+color:white;
+
+padding:30px;
+
+text-align:center;
+
+}
+
+
+
+nav {
+
+background:white;
+
+padding:15px;
+
+text-align:center;
+
+}
+
+
+nav a {
+
+margin:15px;
+
+text-decoration:none;
+
+color:#1f4e79;
+
+font-weight:bold;
+
+}
+
+
+
+.login-box,
+.form-box {
+
+background:white;
+
+max-width:500px;
+
+margin:40px auto;
+
+padding:30px;
+
+border-radius:10px;
+
+box-shadow:
+0 3px 12px rgba(0,0,0,.15);
+
+}
+
+
+
+input {
+
+width:100%;
+
+padding:12px;
+
+margin-bottom:15px;
+
+}
+
+
+
+button {
+
+background:#1f4e79;
+
+color:white;
+
+border:none;
+
+padding:12px 25px;
+
+border-radius:5px;
+
+cursor:pointer;
+
+}
+
+
+
+main {
+
+display:flex;
+
+gap:20px;
+
+padding:40px;
+
+justify-content:center;
+
+}
+
+
+
+.dashboard-card {
+
+background:white;
+
+padding:30px;
+
+width:250px;
+
+text-align:center;
+
+border-radius:10px;
+
+box-shadow:
+0 3px 10px rgba(0,0,0,.1);
+
+}
+
+
+.number {
+
+font-size:40px;
+
+font-weight:bold;
+
+}

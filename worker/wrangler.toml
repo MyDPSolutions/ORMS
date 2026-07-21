@@ -1,0 +1,17 @@
+name = "orms-api"
+
+main = "src/index.js"
+
+compatibility_date = "2026-07-20"
+
+
+[vars]
+
+SYSTEM_NAME="OrchardView Rental Management System"
+[[d1_databases]]
+
+binding = "DB"
+
+database_name = "orms-database"
+
+database_id = "94cae70d-593f-49b5-9c40-c7dc7ba4d729"
