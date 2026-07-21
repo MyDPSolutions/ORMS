@@ -53,30 +53,77 @@ Property List
 
 
 
+<div id="propertyList">
+
+Loading properties...
+
+</div>
+
+
+<script>
+
+
+async function loadProperties(){
+
+
+const response =
+await fetch(
+"http://localhost:8787/api/properties"
+);
+
+
+const properties =
+await response.json();
+
+
+
+let html="";
+
+
+properties.forEach(property=>{
+
+
+html += `
+
 <div class="property-admin">
 
-
 <h3>
-16 Orchard View Drive
+${property.name}
 </h3>
 
-
 <p>
-Trenton, Ontario
+${property.city}, ${property.province}
 </p>
 
-
 <p>
-$2,000/month
+$${property.rent}/month
 </p>
 
-
-<button>
-Edit Property
-</button>
+<p>
+Status:
+${property.status}
+</p>
 
 
 </div>
+
+`;
+
+});
+
+
+document.getElementById(
+"propertyList"
+).innerHTML = html;
+
+
+}
+
+
+loadProperties();
+
+
+</script>
 
 
 
