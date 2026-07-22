@@ -5,28 +5,36 @@
 
 <meta charset="UTF-8">
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>
-Property Management
+ORMS - Property Management
 </title>
 
 
-<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/properties.css">
+
 
 </head>
-
 
 
 <body>
 
 
-<header class="admin-header">
+<div class="layout">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
 
 <h1>
-Property Management
+ORMS
 </h1>
 
-</header>
-
+<p>
+Rental Management
+</p>
 
 
 <nav>
@@ -36,106 +44,277 @@ Dashboard
 </a>
 
 
+<a class="active" href="properties.html">
+Properties
+</a>
+
+
+<a href="applicants.html">
+Applicants
+</a>
+
+
+<a href="verification.html">
+Verification
+</a>
+
+
+<a href="leases.html">
+Leases
+</a>
+
+
 <a href="settings.html">
 Settings
 </a>
 
+
 </nav>
 
 
+</aside>
 
-<section class="form-box">
 
+
+
+<!-- MAIN CONTENT -->
+
+<main class="content">
+
+
+<header class="page-header">
+
+
+<div>
 
 <h2>
-Property List
+Properties
 </h2>
 
+<p>
+Manage rental properties
+</p>
+
+</div>
 
 
-<div id="propertyList">
+
+<button id="addPropertyBtn">
+
++ Add Property
+
+</button>
+
+
+</header>
+
+
+
+
+<!-- SEARCH -->
+
+<div class="toolbar">
+
+
+<input 
+type="text"
+id="searchBox"
+placeholder="Search properties..."
+>
+
+
+<select id="statusFilter">
+
+<option value="">
+All Status
+</option>
+
+
+<option value="Available">
+Available
+</option>
+
+
+<option value="Occupied">
+Occupied
+</option>
+
+
+<option value="Maintenance">
+Maintenance
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<!-- PROPERTY LIST -->
+
+
+<section id="propertyList">
+
 
 Loading properties...
-
-</div>
-
-
-<script>
-
-
-async function loadProperties(){
-
-
-const response =
-await fetch(
-"http://localhost:8787/api/properties"
-);
-
-
-const properties =
-await response.json();
-
-
-
-let html="";
-
-
-properties.forEach(property=>{
-
-
-html += `
-
-<div class="property-admin">
-
-<h3>
-${property.name}
-</h3>
-
-<p>
-${property.city}, ${property.province}
-</p>
-
-<p>
-$${property.rent}/month
-</p>
-
-<p>
-Status:
-${property.status}
-</p>
-
-
-</div>
-
-`;
-
-});
-
-
-document.getElementById(
-"propertyList"
-).innerHTML = html;
-
-
-}
-
-
-loadProperties();
-
-
-</script>
-
-
-
-<button>
-Add New Property
-</button>
 
 
 </section>
 
 
 
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+<!-- ADD PROPERTY MODAL -->
+
+
+<div id="propertyModal" class="modal">
+
+
+<div class="modal-content">
+
+
+<h2>
+Add New Property
+</h2>
+
+
+
+<label>
+Property Name
+</label>
+
+<input id="propertyName">
+
+
+
+<label>
+Address
+</label>
+
+<input id="propertyAddress">
+
+
+
+<label>
+City
+</label>
+
+<input id="propertyCity">
+
+
+
+<label>
+Province
+</label>
+
+<input id="propertyProvince" value="Ontario">
+
+
+
+<label>
+Monthly Rent
+</label>
+
+<input 
+id="propertyRent"
+type="number"
+>
+
+
+
+<label>
+Bedrooms
+</label>
+
+<input
+id="propertyBedrooms"
+type="number"
+>
+
+
+
+<label>
+Bathrooms
+</label>
+
+<input
+id="propertyBathrooms"
+type="number"
+>
+
+
+
+<label>
+Status
+</label>
+
+<select id="propertyStatus">
+
+<option>
+Available
+</option>
+
+<option>
+Occupied
+</option>
+
+<option>
+Maintenance
+</option>
+
+</select>
+
+
+
+
+<div class="modal-buttons">
+
+
+<button id="savePropertyBtn">
+
+Save Property
+
+</button>
+
+
+<button id="closeModalBtn">
+
+Cancel
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script src="js/properties.js"></script>
+
+
 </body>
+
 
 </html>

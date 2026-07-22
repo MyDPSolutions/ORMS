@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Management</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <style>
+        .property-admin{
+            border:1px solid #ccc;
+            border-radius:8px;
+            padding:15px;
+            margin-bottom:15px;
+            background:#fff;
+        }
+
+        #addPropertyBtn{
+            margin-top:20px;
+            padding:12px 24px;
+            font-size:16px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+    <h1>Property Management</h1>
+</header>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="settings.html">Settings</a>
+</nav>
+
+<section class="form-box">
+
+    <h2>Property List</h2>
+
+    <div id="propertyList">
+        Loading properties...
+    </div>
+
+    <button id="addPropertyBtn">
+        + Add New Property
+    </button>
+
+</section>
+
+<script>
+
+async function loadProperties(){
+
+    try{
+
+        const response = await fetch("http://127.0.0.1:8787/api/properties");
+
+        const properties = await response.json();
+
+        let html = "";
+
+        properties.forEach(property=>{
+
+            html += `
+            <div class="property-admin">
+
+                <h3>${property.name}</h3>
+
+                <p>${property.address}</p>
+
+                <p>${property.city}, ${property.province}</p>
+
+                <p><strong>Rent:</strong> $${property.rent}/month</p>
+
+                <p><strong>Bedrooms:</strong> ${property.bedrooms}</p>
+
+                <p><strong>Bathrooms:</strong> ${property.bathrooms}</p>
+
+                <p><strong>Status:</strong> ${property.status}</p>
+
+            </div>
+            `;
+
+        });
+
+        document.getElementById("propertyList").innerHTML = html;
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        document.getElementById("propertyList").innerHTML =
+        "<p style='color:red;'>Unable to load properties.</p>";
+
+    }
+
+}
+
+loadProperties();
+
+document.getElementById("addPropertyBtn").onclick = function(){
+
+    alert("Success! The Add New Property button works.");
+
+};
+
+</script>
+
+</body>
+</html>
