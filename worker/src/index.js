@@ -5,7 +5,7 @@ return {
 "Access-Control-Allow-Origin": "*",
 
 "Access-Control-Allow-Methods":
-"GET, POST, DELETE, OPTIONS",
+"GET, POST, PUT, DELETE, OPTIONS",
 
 "Access-Control-Allow-Headers":
 "Content-Type"
@@ -35,10 +35,11 @@ const url = new URL(request.url);
 
 
 
+
+
 // API STATUS
 
 if (url.pathname === "/api/status") {
-
 
 return Response.json(
 
@@ -54,21 +55,19 @@ status:
 
 {
 
-headers:
-corsHeaders()
+headers:corsHeaders()
 
 }
 
 );
 
-
 }
 
 
 
 
 
-// GET PROPERTIES
+// GET ALL PROPERTIES
 
 if (
 url.pathname === "/api/properties"
@@ -92,8 +91,7 @@ results,
 
 {
 
-headers:
-corsHeaders()
+headers:corsHeaders()
 
 }
 
@@ -101,6 +99,8 @@ corsHeaders()
 
 
 }
+
+
 
 
 
@@ -164,8 +164,7 @@ message:
 
 {
 
-headers:
-corsHeaders()
+headers:corsHeaders()
 
 }
 
@@ -178,12 +177,114 @@ corsHeaders()
 
 
 
+
+
+// UPDATE PROPERTY
+
+if (
+
+url.pathname.startsWith("/api/properties/")
+
+&&
+
+request.method === "PUT"
+
+) {
+
+
+const id =
+url.pathname.split("/").pop();
+
+
+
+const data =
+await request.json();
+
+
+
+await env.DB
+.prepare(
+
+`
+
+UPDATE properties SET
+
+name=?,
+
+address=?,
+
+city=?,
+
+province=?,
+
+rent=?,
+
+bedrooms=?,
+
+bathrooms=?,
+
+status=?
+
+WHERE id=?
+
+`
+
+)
+
+.bind(
+
+data.name,
+data.address,
+data.city,
+data.province,
+data.rent,
+data.bedrooms,
+data.bathrooms,
+data.status,
+id
+
+)
+
+.run();
+
+
+
+return Response.json(
+
+{
+
+message:
+"Property Updated"
+
+},
+
+{
+
+headers:corsHeaders()
+
+}
+
+);
+
+
+}
+
+
+
+
+
+
+
 // DELETE PROPERTY
 
 if (
+
 url.pathname.startsWith("/api/properties/")
+
 &&
+
 request.method === "DELETE"
+
 ) {
 
 
@@ -214,8 +315,7 @@ message:
 
 {
 
-headers:
-corsHeaders()
+headers:corsHeaders()
 
 }
 
@@ -223,6 +323,8 @@ corsHeaders()
 
 
 }
+
+
 
 
 
@@ -239,8 +341,7 @@ message:
 
 {
 
-headers:
-corsHeaders()
+headers:corsHeaders()
 
 }
 

@@ -1,50 +1,32 @@
-const API =
-"http://127.0.0.1:8787";
-
-
+const API = "http://127.0.0.1:8787";
 
 let properties = [];
 
-
+let editingId = null;
 
 
 
 async function loadProperties(){
 
+    try{
 
-    try {
-
-
-        const response =
-        await fetch(
+        const response = await fetch(
             API + "/api/properties"
         );
 
-
-        properties =
-        await response.json();
-
-
+        properties = await response.json();
 
         displayProperties(properties);
-
-
 
     }
     catch(error){
 
-
         console.error(error);
 
-
-        document.getElementById(
-            "propertyList"
-        ).innerHTML =
+        document.getElementById("propertyList").innerHTML =
         "<p>Error loading properties</p>";
 
-
     }
-
 
 }
 
@@ -56,27 +38,20 @@ async function loadProperties(){
 
 function displayProperties(list){
 
-
-    let html="";
-
+    let html = "";
 
 
     if(list.length === 0){
 
-
-        html =
-        "<p>No properties found</p>";
-
+        html = "<p>No properties found</p>";
 
     }
-
 
 
     list.forEach(property=>{
 
 
         html += `
-
 
         <div class="property-admin">
 
@@ -97,20 +72,39 @@ function displayProperties(list){
 
 
             <p>
-            <strong>
-            Rent:
-            </strong>
+            <strong>Rent:</strong>
             $${property.rent}/month
             </p>
 
 
             <p>
-            <strong>
-            Status:
-            </strong>
+            <strong>Bedrooms:</strong>
+            ${property.bedrooms}
+            </p>
+
+
+            <p>
+            <strong>Bathrooms:</strong>
+            ${property.bathrooms}
+            </p>
+
+
+            <p>
+            <strong>Status:</strong>
             ${property.status}
             </p>
 
+
+            <button onclick="editProperty(${property.id})">
+            Edit
+            </button>
+
+
+            <button 
+            onclick="deleteProperty(${property.id})"
+            style="background:#dc2626;">
+            Delete
+            </button>
 
 
         </div>
@@ -136,14 +130,20 @@ function displayProperties(list){
 
 
 
-// OPEN MODAL
+
+
+// OPEN ADD PROPERTY FORM
 
 
 document
-.getElementById(
-"addPropertyBtn"
-)
+.getElementById("addPropertyBtn")
 .onclick=function(){
+
+
+    editingId = null;
+
+
+    clearForm();
 
 
     document.getElementById(
@@ -159,13 +159,13 @@ document
 
 
 
-// CLOSE MODAL
+
+
+// CLOSE FORM
 
 
 document
-.getElementById(
-"closeModalBtn"
-)
+.getElementById("closeModalBtn")
 .onclick=function(){
 
 
@@ -184,72 +184,71 @@ document
 
 
 
-// SAVE PROPERTY
+// EDIT PROPERTY
 
 
-document
-.getElementById(
-"savePropertyBtn"
-)
-.onclick=async function(){
+window.editProperty=function(id){
+
+
+    const property =
+    properties.find(
+        p => p.id === id
+    );
+
+
+    if(!property){
+        return;
+    }
+
+
+    editingId = id;
 
 
 
-const property = {
+    document.getElementById(
+        "propertyName"
+    ).value = property.name;
 
 
-name:
-document.getElementById(
-"propertyName"
-).value,
+    document.getElementById(
+        "propertyAddress"
+    ).value = property.address;
 
 
-address:
-document.getElementById(
-"propertyAddress"
-).value,
+    document.getElementById(
+        "propertyCity"
+    ).value = property.city;
 
 
-city:
-document.getElementById(
-"propertyCity"
-).value,
+    document.getElementById(
+        "propertyProvince"
+    ).value = property.province;
 
 
-province:
-document.getElementById(
-"propertyProvince"
-).value,
+    document.getElementById(
+        "propertyRent"
+    ).value = property.rent;
 
 
-rent:
-Number(
-document.getElementById(
-"propertyRent"
-).value
-),
+    document.getElementById(
+        "propertyBedrooms"
+    ).value = property.bedrooms;
 
 
-bedrooms:
-Number(
-document.getElementById(
-"propertyBedrooms"
-).value
-),
+    document.getElementById(
+        "propertyBathrooms"
+    ).value = property.bathrooms;
 
 
-bathrooms:
-Number(
-document.getElementById(
-"propertyBathrooms"
-).value
-),
+    document.getElementById(
+        "propertyStatus"
+    ).value = property.status;
 
 
-status:
-document.getElementById(
-"propertyStatus"
-).value
+
+    document.getElementById(
+        "propertyModal"
+    ).style.display="flex";
 
 
 };
@@ -258,20 +257,90 @@ document.getElementById(
 
 
 
-await fetch(
-API + "/api/properties",
-{
 
 
-method:"POST",
+
+
+// SAVE PROPERTY
+
+
+document
+.getElementById("savePropertyBtn")
+.onclick=async function(){
+
+
+
+const property = {
+
+
+name:
+propertyName.value,
+
+
+address:
+propertyAddress.value,
+
+
+city:
+propertyCity.value,
+
+
+province:
+propertyProvince.value,
+
+
+rent:
+Number(propertyRent.value),
+
+
+bedrooms:
+Number(propertyBedrooms.value),
+
+
+bathrooms:
+Number(propertyBathrooms.value),
+
+
+status:
+propertyStatus.value
+
+
+};
+
+
+
+
+
+let url =
+API + "/api/properties";
+
+let method = "POST";
+
+
+
+
+if(editingId){
+
+
+    url =
+    API + "/api/properties/" + editingId;
+
+
+    method = "PUT";
+
+}
+
+
+
+await fetch(url,{
+
+method:method,
 
 
 headers:{
 
-
 "Content-Type":
 "application/json"
-
 
 },
 
@@ -281,7 +350,6 @@ JSON.stringify(property)
 
 
 });
-
 
 
 
@@ -297,6 +365,87 @@ loadProperties();
 
 
 };
+
+
+
+
+
+
+
+
+
+// DELETE PROPERTY
+
+
+window.deleteProperty = async function(id){
+
+
+const property =
+properties.find(
+p=>p.id===id
+);
+
+
+
+if(
+confirm(
+"Delete " + property.name + "?"
+)
+
+){
+
+
+await fetch(
+
+API + "/api/properties/" + id,
+
+{
+
+method:"DELETE"
+
+}
+
+);
+
+
+
+loadProperties();
+
+
+
+}
+
+
+};
+
+
+
+
+
+
+
+
+function clearForm(){
+
+
+propertyName.value="";
+
+propertyAddress.value="";
+
+propertyCity.value="";
+
+propertyProvince.value="Ontario";
+
+propertyRent.value="";
+
+propertyBedrooms.value="";
+
+propertyBathrooms.value="";
+
+propertyStatus.value="Available";
+
+
+}
 
 
 
