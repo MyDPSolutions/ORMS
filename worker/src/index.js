@@ -9,7 +9,7 @@ function corsHeaders(request) {
   return {
     "Access-Control-Allow-Origin": allowedOrigins.has(origin) ? origin : "https://mydpsolutions.github.io",
     "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Company-Id",
     "Vary": "Origin"
   };
 }
